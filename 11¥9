@@ -9,10 +9,6 @@ tcp-concurrent: true
 profile:
     store-selected: true
     store-fake-ip: true
-geox-url:
-    geoip: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat'
-    geosite: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat'
-    mmdb: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.metadb'
 dns:
     enable: true
     ipv6: false
@@ -25,7 +21,7 @@ dns:
     prefer-h3: false
     default-nameserver: [223.5.5.5, 119.29.29.29]
     nameserver: ['https://dns.cloudflare.com/dns-query#手动选择', 'https://dns.google/dns-query#手动选择']
-    nameserver-policy: { 'rule-set:cn,private': ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query'], saas.sin.fan: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query'], assets-h4vn9.6rguyesfdhvbz.uk: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query'], static-m7xq2.6rguyesfdhvbz.uk: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query'], st-iyg98.6rguyesfdhvbz.uk: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query'], img-mv9pe.6rguyesfdhvbz.uk: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query'], upd-gsjra.6rguyesfdhvbz.uk: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query'] }
+    nameserver-policy: { '+.cn,+.local,+.lan,+.qq.com,+.weixin.qq.com,+.bilibili.com,+.douyin.com,+.taobao.com,+.jd.com,+.baidu.com': ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query'], saas.sin.fan: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query'], assets-h4vn9.6rguyesfdhvbz.uk: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query'], static-m7xq2.6rguyesfdhvbz.uk: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query'], st-iyg98.6rguyesfdhvbz.uk: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query'], img-mv9pe.6rguyesfdhvbz.uk: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query'], upd-gsjra.6rguyesfdhvbz.uk: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query'] }
     proxy-server-nameserver: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query']
     direct-nameserver: ['https://doh.pub/dns-query', 'https://dns.alidns.com/dns-query']
     direct-nameserver-follow-policy: false
@@ -73,19 +69,6 @@ proxy-groups:
     - { name: 关闭, type: select, proxies: [DIRECT], hidden: true }
     - { name: 自动选择, type: url-test, proxies: ['🇭🇰 香港 Reality 01', '🇭🇰 香港 Reality 02', '🇭🇰 香港 Reality 03', '🇭🇰 香港 Reality 04', '🇯🇵 日本 Reality 01', '🇯🇵 日本 Reality 02', '🇯🇵 日本 Reality 03', '🇯🇵 日本 Reality 04', '🇸🇬 新加坡 Reality 01', '🇸🇬 新加坡 Reality 02', '🇸🇬 新加坡 Reality 03', '🇩🇪 德国 Reality 01', '🇳🇬 尼日利亚 Reality 01', '🇮🇳 印度 Reality 01', '🇺🇸 美国 Reality 03', '🇺🇸 美国 Reality 04', '🇺🇸 美国 Reality 05', '🇺🇸 美国 Hysteria 03', '🇺🇸 美国 Hysteria 04', '🇺🇸 美国 Hysteria 05'], url: 'https://www.gstatic.com/generate_204', interval: 300, timeout: 2000, tolerance: 50, max-failed-times: 3, lazy: true, hidden: true}
     - { name: 故障转移, type: fallback, proxies: ['🇭🇰 香港 Reality 01', '🇭🇰 香港 Reality 02', '🇭🇰 香港 Reality 03', '🇭🇰 香港 Reality 04', '🇯🇵 日本 Reality 01', '🇯🇵 日本 Reality 02', '🇯🇵 日本 Reality 03', '🇯🇵 日本 Reality 04', '🇸🇬 新加坡 Reality 01', '🇸🇬 新加坡 Reality 02', '🇸🇬 新加坡 Reality 03', '🇩🇪 德国 Reality 01', '🇳🇬 尼日利亚 Reality 01', '🇮🇳 印度 Reality 01', '🇺🇸 美国 Reality 03', '🇺🇸 美国 Reality 04', '🇺🇸 美国 Reality 05', '🇺🇸 美国 Hysteria 03', '🇺🇸 美国 Hysteria 04', '🇺🇸 美国 Hysteria 05'], url: 'https://www.gstatic.com/generate_204', interval: 300, timeout: 2000, max-failed-times: 3, lazy: true, hidden: true}
-    - { name: '🛑 广告拦截', type: select, proxies: [不拦截, 拦截] }
-    - { name: 不拦截, type: select, proxies: [PASS], hidden: true }
-    - { name: 拦截, type: select, proxies: [REJECT], hidden: true }
-rule-providers:
-    private: { type: http, behavior: domain, format: mrs, interval: 86400, path: ./ruleset/private.mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/private.mrs' }
-    cn: { type: http, behavior: domain, format: mrs, interval: 86400, path: ./ruleset/cn.mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs' }
-    cn-ip: { type: http, behavior: ipcidr, format: mrs, interval: 86400, path: ./ruleset/cn-ip.mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geoip/cn.mrs' }
-    steam-cn: { type: http, behavior: domain, format: mrs, interval: 86400, path: ./ruleset/steam-cn.mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam@cn.mrs' }
-    microsoft-cn: { type: http, behavior: domain, format: mrs, interval: 86400, path: ./ruleset/microsoft-cn.mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/microsoft@cn.mrs' }
-    apple-cn: { type: http, behavior: domain, format: mrs, interval: 86400, path: ./ruleset/apple-cn.mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/apple-cn.mrs' }
-    games-cn: { type: http, behavior: domain, format: mrs, interval: 86400, path: ./ruleset/games-cn.mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-games@cn.mrs' }
-    ads: { type: http, behavior: domain, format: mrs, interval: 86400, path: ./ruleset/ads.mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/category-ads-all.mrs' }
-    geolocation-not-cn: { type: http, behavior: domain, format: mrs, interval: 86400, path: ./ruleset/geolocation-not-cn.mrs, url: 'https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/geolocation-!cn.mrs' }
 rules:
     - 'IP-CIDR,64.227.61.137/32,DIRECT,no-resolve'
     - 'IP-CIDR,64.225.123.42/32,DIRECT,no-resolve'
@@ -100,8 +83,9 @@ rules:
     - 'IP-CIDR,162.159.130.234/32,DIRECT,no-resolve'
     - 'DOMAIN,sub.milkcloud.org,DIRECT'
     - 'AND,((NETWORK,UDP),(DST-PORT,443)),REJECT'
-    - 'RULE-SET,ads,🛑 广告拦截'
-    - 'RULE-SET,private,DIRECT'
+    - 'DOMAIN-SUFFIX,local,DIRECT'
+    - 'DOMAIN-SUFFIX,lan,DIRECT'
+    - 'DOMAIN-SUFFIX,home.arpa,DIRECT'
     - 'IP-CIDR,127.0.0.0/8,DIRECT,no-resolve'
     - 'IP-CIDR,10.0.0.0/8,DIRECT,no-resolve'
     - 'IP-CIDR,172.16.0.0/12,DIRECT,no-resolve'
@@ -112,7 +96,6 @@ rules:
     - 'IP-CIDR6,::1/128,DIRECT,no-resolve'
     - 'IP-CIDR6,fc00::/7,DIRECT,no-resolve'
     - 'IP-CIDR6,fe80::/10,DIRECT,no-resolve'
-    - 'DOMAIN,sub.milkcloud.org,DIRECT'
     - 'DOMAIN-SUFFIX,services.googleapis.cn,手动选择'
     - 'DOMAIN-SUFFIX,googleapis.cn,手动选择'
     - 'DOMAIN-SUFFIX,xn--ngstr-lra8j.com,手动选择'
@@ -131,14 +114,112 @@ rules:
     - 'IP-CIDR,146.66.155.0/24,DIRECT,no-resolve'
     - 'IP-CIDR,45.121.184.0/24,DIRECT,no-resolve'
     - 'IP-CIDR,205.196.6.0/24,DIRECT,no-resolve'
-    - 'RULE-SET,steam-cn,DIRECT'
     - 'DOMAIN,edge.microsoft.com,DIRECT'
-    - 'RULE-SET,microsoft-cn,DIRECT'
-    - 'RULE-SET,apple-cn,DIRECT'
-    - 'RULE-SET,games-cn,DIRECT'
-    - 'RULE-SET,cn,DIRECT'
+    - 'DOMAIN-SUFFIX,qq.com,DIRECT'
+    - 'DOMAIN-SUFFIX,weixin.qq.com,DIRECT'
+    - 'DOMAIN-SUFFIX,gtimg.com,DIRECT'
+    - 'DOMAIN-SUFFIX,tencent.com,DIRECT'
+    - 'DOMAIN-SUFFIX,wechat.com,DIRECT'
+    - 'DOMAIN-SUFFIX,bilibili.com,DIRECT'
+    - 'DOMAIN-SUFFIX,bilivideo.com,DIRECT'
+    - 'DOMAIN-SUFFIX,hdslb.com,DIRECT'
+    - 'DOMAIN-SUFFIX,douyin.com,DIRECT'
+    - 'DOMAIN-SUFFIX,douyincdn.com,DIRECT'
+    - 'DOMAIN-SUFFIX,bytedance.com,DIRECT'
+    - 'DOMAIN-SUFFIX,toutiao.com,DIRECT'
+    - 'DOMAIN-SUFFIX,xigua.com,DIRECT'
+    - 'DOMAIN-SUFFIX,kuaishou.com,DIRECT'
+    - 'DOMAIN-SUFFIX,kwai.com,DIRECT'
+    - 'DOMAIN-SUFFIX,xiaohongshu.com,DIRECT'
+    - 'DOMAIN-SUFFIX,xhscdn.com,DIRECT'
+    - 'DOMAIN-SUFFIX,taobao.com,DIRECT'
+    - 'DOMAIN-SUFFIX,tmall.com,DIRECT'
+    - 'DOMAIN-SUFFIX,alipay.com,DIRECT'
+    - 'DOMAIN-SUFFIX,aliyun.com,DIRECT'
+    - 'DOMAIN-SUFFIX,alicdn.com,DIRECT'
+    - 'DOMAIN-SUFFIX,taobaocdn.com,DIRECT'
+    - 'DOMAIN-SUFFIX,jd.com,DIRECT'
+    - 'DOMAIN-SUFFIX,jdcdn.com,DIRECT'
+    - 'DOMAIN-SUFFIX,baidu.com,DIRECT'
+    - 'DOMAIN-SUFFIX,bdstatic.com,DIRECT'
+    - 'DOMAIN-SUFFIX,zhihu.com,DIRECT'
+    - 'DOMAIN-SUFFIX,zhimg.com,DIRECT'
+    - 'DOMAIN-SUFFIX,weibo.com,DIRECT'
+    - 'DOMAIN-SUFFIX,sinaimg.com,DIRECT'
+    - 'DOMAIN-SUFFIX,163.com,DIRECT'
+    - 'DOMAIN-SUFFIX,126.com,DIRECT'
+    - 'DOMAIN-SUFFIX,netease.com,DIRECT'
+    - 'DOMAIN-SUFFIX,127.net,DIRECT'
+    - 'DOMAIN-SUFFIX,iqiyi.com,DIRECT'
+    - 'DOMAIN-SUFFIX,qiyi.com,DIRECT'
+    - 'DOMAIN-SUFFIX,youku.com,DIRECT'
+    - 'DOMAIN-SUFFIX,tudou.com,DIRECT'
+    - 'DOMAIN-SUFFIX,sohu.com,DIRECT'
+    - 'DOMAIN-SUFFIX,sogou.com,DIRECT'
+    - 'DOMAIN-SUFFIX,pinduoduo.com,DIRECT'
+    - 'DOMAIN-SUFFIX,yangkeduo.com,DIRECT'
+    - 'DOMAIN-SUFFIX,meituan.com,DIRECT'
+    - 'DOMAIN-SUFFIX,dianping.com,DIRECT'
+    - 'DOMAIN-SUFFIX,ele.me,DIRECT'
+    - 'DOMAIN-SUFFIX,ctrip.com,DIRECT'
+    - 'DOMAIN-SUFFIX,qunar.com,DIRECT'
+    - 'DOMAIN-SUFFIX,fliggy.com,DIRECT'
+    - 'DOMAIN-SUFFIX,mafengwo.com,DIRECT'
+    - 'DOMAIN-SUFFIX,mi.com,DIRECT'
+    - 'DOMAIN-SUFFIX,xiaomi.com,DIRECT'
+    - 'DOMAIN-SUFFIX,huawei.com,DIRECT'
+    - 'DOMAIN-SUFFIX,honor.com,DIRECT'
+    - 'DOMAIN-SUFFIX,oppo.com,DIRECT'
+    - 'DOMAIN-SUFFIX,vivo.com,DIRECT'
+    - 'DOMAIN-SUFFIX,oneplus.com,DIRECT'
+    - 'DOMAIN-SUFFIX,byd.com,DIRECT'
+    - 'DOMAIN-SUFFIX,geely.com,DIRECT'
+    - 'DOMAIN-SUFFIX,nio.com,DIRECT'
+    - 'DOMAIN-SUFFIX,xpeng.com,DIRECT'
+    - 'DOMAIN-SUFFIX,lixiang.com,DIRECT'
+    - 'DOMAIN-SUFFIX,ccb.com,DIRECT'
+    - 'DOMAIN-SUFFIX,abchina.com,DIRECT'
+    - 'DOMAIN-SUFFIX,bankcomm.com,DIRECT'
+    - 'DOMAIN-SUFFIX,cmbchina.com,DIRECT'
+    - 'DOMAIN-SUFFIX,psbc.com,DIRECT'
+    - 'DOMAIN-SUFFIX,pingan.com,DIRECT'
+    - 'DOMAIN-SUFFIX,citic.com,DIRECT'
+    - 'DOMAIN-SUFFIX,douyu.com,DIRECT'
+    - 'DOMAIN-SUFFIX,huya.com,DIRECT'
+    - 'DOMAIN-SUFFIX,acfun.com,DIRECT'
+    - 'DOMAIN-SUFFIX,miguvideo.com,DIRECT'
+    - 'DOMAIN-SUFFIX,gaode.com,DIRECT'
+    - 'DOMAIN-SUFFIX,amap.com,DIRECT'
+    - 'DOMAIN-SUFFIX,map.baidu.com,DIRECT'
+    - 'DOMAIN-SUFFIX,steamchina.com,DIRECT'
+    - 'DOMAIN-SUFFIX,wanmei.com,DIRECT'
+    - 'DOMAIN-SUFFIX,perfectworld.com,DIRECT'
+    - 'DOMAIN-SUFFIX,neteasegames.com,DIRECT'
+    - 'DOMAIN-SUFFIX,taptap.com,DIRECT'
+    - 'DOMAIN-SUFFIX,tapimg.com,DIRECT'
+    - 'DOMAIN-SUFFIX,biligame.com,DIRECT'
+    - 'DOMAIN-SUFFIX,qiniucdn.com,DIRECT'
+    - 'DOMAIN-SUFFIX,upyun.com,DIRECT'
+    - 'DOMAIN-SUFFIX,qcloud.com,DIRECT'
+    - 'DOMAIN-SUFFIX,myqcloud.com,DIRECT'
+    - 'DOMAIN-SUFFIX,volcengine.com,DIRECT'
+    - 'DOMAIN-SUFFIX,bytecdn.com,DIRECT'
+    - 'DOMAIN-SUFFIX,snssdk.com,DIRECT'
+    - 'DOMAIN-SUFFIX,pstatp.com,DIRECT'
+    - 'DOMAIN-SUFFIX,ksapisrv.com,DIRECT'
+    - 'DOMAIN-SUFFIX,kuaishoupay.com,DIRECT'
+    - 'DOMAIN-SUFFIX,gifshow.com,DIRECT'
+    - 'DOMAIN-SUFFIX,xiaohongshu.net,DIRECT'
+    - 'DOMAIN-SUFFIX,xhslink.com,DIRECT'
+    - 'DOMAIN-SUFFIX,douban.com,DIRECT'
+    - 'DOMAIN-SUFFIX,doubanio.com,DIRECT'
+    - 'DOMAIN-SUFFIX,58.com,DIRECT'
+    - 'DOMAIN-SUFFIX,ganji.com,DIRECT'
+    - 'DOMAIN-SUFFIX,anjuke.com,DIRECT'
+    - 'DOMAIN-SUFFIX,lianjia.com,DIRECT'
+    - 'DOMAIN-SUFFIX,ke.com,DIRECT'
+    - 'DOMAIN-SUFFIX,autohome.com,DIRECT'
+    - 'DOMAIN-SUFFIX,dongchedi.com,DIRECT'
+    - 'DOMAIN-SUFFIX,smzdm.com,DIRECT'
     - 'DOMAIN-SUFFIX,cn,DIRECT'
-    - 'RULE-SET,geolocation-not-cn,手动选择'
-    - 'RULE-SET,cn-ip,DIRECT,no-resolve'
-    - 'GEOIP,CN,DIRECT'
     - 'MATCH,手动选择'
